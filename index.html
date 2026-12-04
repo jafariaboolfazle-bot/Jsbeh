@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6558d3">
+<meta name="description" content="یادآور فارسی با تقویم شمسی، شمارش معکوس و اعلان">
+<link rel="manifest" href="manifest.json">
+<title>یادآور من</title>
+<style>
+:root{--bg:#f4f3fb;--card:#fff;--ink:#24233a;--muted:#85839a;--primary:#6558d3;--soft:#eeecff;--line:#eceaf4;--danger:#df5267;--green:#249b75;--shadow:#29205a0b}
+:root.dark{--bg:#171625;--card:#242237;--ink:#f4f1ff;--muted:#aaa6c1;--primary:#a397ff;--soft:#373250;--line:#39364e;--danger:#ff8192;--green:#68d6ad;--shadow:#0003}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,var(--bg),color-mix(in srgb,var(--bg),#9c94e8 8%));font-family:Tahoma,Arial,sans-serif;color:var(--ink);min-height:100vh;transition:.2s}
+.wrap{max-width:780px;margin:auto;padding:20px 15px 48px}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:16px;background:var(--primary);color:white;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 20px #6558d344}h1{font-size:22px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px}.theme{background:var(--soft);color:var(--primary);padding:10px 13px}
+.hero{background:linear-gradient(120deg,#6558d3,#8976ed);color:white;border-radius:24px;padding:21px;margin-bottom:17px;box-shadow:0 12px 28px #6558d32b}.hero small{opacity:.85}.hero strong{display:block;font-size:25px;margin:8px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:19px;margin-bottom:17px;box-shadow:0 8px 24px var(--shadow)}.panel h2{font-size:16px;margin:0 0 16px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 7px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);font:14px Tahoma;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary),transparent 82%)}textarea{resize:vertical;min-height:65px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{margin-bottom:13px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:5px}
+button{border:0;border-radius:12px;padding:12px 15px;font:13px Tahoma;cursor:pointer}.primary{background:var(--primary);color:white;flex:1}.secondary{background:var(--soft);color:var(--primary)}.ghost{background:var(--bg);color:var(--muted)}
+.dateparts{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:7px}.timeparts{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hint{font-size:10px;color:var(--muted);line-height:1.8;margin-top:6px}
+.list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.list-head h2{margin:0}.count{font-size:12px;color:var(--muted)}
+.item{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;display:flex;gap:11px;align-items:center}.dot{width:10px;height:10px;border-radius:50%;background:var(--primary);flex-shrink:0}.item.off .dot{background:#aaa}.item-main{flex:1;min-width:0}.item-title{font-size:14px;font-weight:bold;margin-bottom:5px;overflow-wrap:anywhere}.item-time,.remaining{font-size:11px;color:var(--muted);line-height:1.8}.remaining{color:var(--primary);font-weight:bold}.item-actions{display:flex;gap:5px;flex-wrap:wrap}.mini{padding:8px 9px;font-size:11px}.edit{background:var(--soft);color:var(--primary)}.del{background:color-mix(in srgb,var(--danger),transparent 88%);color:var(--danger)}.toggle{background:color-mix(in srgb,var(--green),transparent 88%);color:var(--green)}
+.empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:13px}.empty b{display:block;font-size:28px;margin-bottom:8px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{font-size:11px;line-height:1.9;color:var(--muted);margin:12px 2px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#26243a;color:white;padding:12px 18px;border-radius:14px;font-size:12px;box-shadow:0 8px 24px #0002;display:none;max-width:90%;z-index:5}
+@media(max-width:540px){.wrap{padding:14px 11px 35px}.grid,.settings{grid-template-columns:1fr}.panel{padding:15px}.item{align-items:flex-start;flex-wrap:wrap}.item-actions{width:100%;padding-right:21px}.hero strong{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">◷</div><div><h1>یادآور من</h1><div class="sub">برنامه‌ریزی ساده، به‌موقع و آرام</div></div></div><button class="theme" id="themeBtn">☾ تم تاریک</button></header>
+<section class="hero"><small>امروز</small><strong id="clock">--:--:--</strong><small id="today">در حال بارگذاری تقویم شمسی…</small></section>
+<section class="panel">
+<h2 id="formTitle">＋ ساخت یادآوری جدید</h2>
+<form id="reminderForm">
+<div class="field"><label for="title">عنوان یادآوری</label><input id="title" maxlength="80" placeholder="مثلاً: وضو گرفتن، درس خواندن..." required></div>
+<div class="field"><label for="details">توضیحات (اختیاری)</label><textarea id="details" placeholder="جزئیات یادآوری..."></textarea></div>
+<label>تاریخ شمسی</label>
+<div class="dateparts">
+<div class="field"><input id="jy" inputmode="numeric" placeholder="سال (۱۴۰۵)" required></div>
+<div class="field"><select id="jm" required></select></div>
+<div class="field"><input id="jd" inputmode="numeric" placeholder="روز (۱ تا ۳۱)" required></div>
+</div>
+<label>ساعت یادآوری</label><div class="timeparts">
+<div class="field"><input id="hh" type="number" min="0" max="23" placeholder="ساعت ۰ تا ۲۳" required></div>
+<div class="field"><input id="mm" type="number" min="0" max="59" placeholder="دقیقه ۰ تا ۵۹" required></div>
+</div>
+<div class="hint">تاریخ را به تقویم شمسی وارد کن. ساعت بر اساس ساعت محلی گوشی است.</div>
+<div class="grid">
+<div class="field"><label for="repeat">تکرار</label><select id="repeat"><option value="once">فقط یک‌بار</option><option value="daily">هر روز</option><option value="weekly">هر هفته</option></select></div>
+<div class="field"><label for="sound">صدای زنگ</label><select id="sound"><option value="bell">زنگ ملایم</option><option value="double">دو ضرب</option><option value="urgent">هشدار سریع</option><option value="soft">آرام</option><option value="silent">بی‌صدا</option></select></div>
+</div>
+<div class="actions"><button class="primary" type="submit" id="saveBtn">ذخیره یادآوری</button><button class="secondary" type="button" id="cancelBtn" style="display:none">لغو ویرایش</button><button class="ghost" type="button" id="testSound">▶ آزمایش صدا</button></div>
+</form>
+<p class="note">برای شنیدن زنگ، یک‌بار دکمه آزمایش صدا را بزن و صدای گوشی را روشن کن.</p>
+</section>
+<section class="panel">
+<div class="list-head"><h2>یادآوری‌های من</h2><span class="count" id="count">۰ مورد</span></div><div id="items"></div>
+</section>
+<section class="panel">
+<h2>تنظیمات اعلان</h2>
+<div class="settings">
+<div><label>مجوز اعلان مرورگر</label><button class="secondary" id="notifyBtn" style="width:100%">فعال‌سازی اعلان</button></div>
+<div><label>آزمایش اعلان</label><button class="ghost" id="testNotify" style="width:100%">ارسال اعلان آزمایشی</button></div>
+</div>
+<p class="note">این نسخه به شکل وب‌اپ قابل نصب است و آفلاین باز می‌شود. محدودیت مهم: مرورگرها اجازه نمی‌دهند صفحهٔ وب در زمان دلخواه و وقتی کاملاً بسته است بیدار شود؛ بنابراین زنگ دقیق در پس‌زمینه تضمین نمی‌شود. برای یادآوری مطمئن در حالت بسته، باید نسخهٔ اندرویدی با اعلان محلی بومی ساخته شود.</p>
+</section>
+</div><div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let reminders=JSON.parse(localStorage.getItem('myRemindersV2')||'[]'),editing=null;
+const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+$('jm').innerHTML=months.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+function g2j(gy,gm,gd){let gdm=[0,31,((gy%4===0&&gy%100!==0)||gy%400===0)?29:28,31,30,31,30,31,31,30,31,30,31],gy2=gm>2?gy+1:gy;let days=355666+365*gy+Math.floor((gy2+3)/4)-Math.floor((gy2+99)/100)+Math.floor((gy2+399)/400)+gd;for(let i=0;i<gm;i++)days+=gdm[i];let jy=-1595+33*Math.floor(days/12053);days%=12053;jy+=4*Math.floor(days/1461);days%=1461;if(days>365){jy+=Math.floor((days-1)/365);days=(days-1)%365}let jm=days<186?1+Math.floor(days/31):7+Math.floor((days-186)/30),jd=1+(days<186?days%31:(days-186)%30);return[jy,jm,jd]}
+function j2g(jy,jm,jd){jy=Number(jy);jm=Number(jm);jd=Number(jd);let jy2=jy+1595;let days=-355668+365*jy2+Math.floor(jy2/33)*8+Math.floor(((jy2%33)+3)/4)+jd+(jm<7?(jm-1)*31:(jm-7)*30+186);let gy=400*Math.floor(days/146097);days%=146097;if(days>36524){gy+=100*Math.floor(--days/36524);days%=36524;if(days>=365)days++}gy+=4*Math.floor(days/1461);days%=1461;if(days>365){gy+=Math.floor((days-1)/365);days=(days-1)%365}let gd=days+1;let leap=(gy%4===0&&gy%100!==0)||gy%400===0;let sal=[0,31,leap?29:28,31,30,31,30,31,31,30,31,30,31],gm=1;while(gm<=12&&gd>sal[gm]){gd-=sal[gm];gm++}return[gy,gm,gd]}
+function localInputDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function fromJalali(){let [y,m,d]=j2g($('jy').value,$('jm').value,$('jd').value);let h=Number($('hh').value),mi=Number($('mm').value);if(!y||m<1||m>12||d<1||d>31||h<0||h>23||mi<0||mi>59)throw Error('تاریخ یا ساعت معتبر نیست');let dt=new Date(y,m-1,d,h,mi);if(dt.getFullYear()!==y||dt.getMonth()!==m-1||dt.getDate()!==d)throw Error('روز واردشده در این ماه وجود ندارد');return localInputDate(dt)}
+function setJalaliFields(v){let d=new Date(v),[y,m,day]=g2j(d.getFullYear(),d.getMonth()+1,d.getDate());$('jy').value=y;$('jm').value=m;$('jd').value=day;$('hh').value=d.getHours();$('mm').value=d.getMinutes()}
+function persist(){localStorage.setItem('myRemindersV2',JSON.stringify(reminders))}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function remaining(v){let ms=new Date(v).getTime()-Date.now();if(ms<=0)return 'در حال بررسی...';let total=Math.floor(ms/1000),d=Math.floor(total/86400),h=Math.floor(total%86400/3600),m=Math.floor(total%3600/60),s=total%60;return 'مانده: '+(d?fa(d)+' روز و ':'')+fa(h)+' ساعت، '+fa(m)+' دقیقه و '+fa(s)+' ثانیه'}
+function pretty(v){let d=new Date(v),[y,m,day]=g2j(d.getFullYear(),d.getMonth()+1,d.getDate());return `${fa(day)} ${months[m-1]} ${fa(y)}، ساعت ${fa(d.getHours()).padStart(2,'۰')}:${fa(d.getMinutes()).padStart(2,'۰')}`}
+function render(){reminders.sort((a,b)=>new Date(a.when)-new Date(b.when));$('count').textContent=fa(reminders.length)+' مورد';if(!reminders.length){$('items').innerHTML='<div class="empty"><b>◷</b>هنوز یادآوری‌ای نساخته‌ای.<br>اولین یادآوری‌ات را اضافه کن.</div>';return}
+$('items').innerHTML=reminders.map(r=>`<div class="item ${r.active?'':'off'}"><span class="dot"></span><div class="item-main"><div class="item-title">${escapeHTML(r.title)}</div><div class="item-time">${pretty(r.when)} · ${r.repeat==='daily'?'هر روز':r.repeat==='weekly'?'هر هفته':'یک‌بار'} ${r.active?'':'· غیرفعال'}</div>${r.active?`<div class="remaining" id="cd-${r.id}">${remaining(r.when)}</div>`:''}${r.details?`<div class="item-time">${escapeHTML(r.details)}</div>`:''}</div><div class="item-actions"><button class="mini edit" onclick="editItem('${r.id}')">ویرایش</button><button class="mini toggle" onclick="toggleItem('${r.id}')">${r.active?'خاموش':'روشن'}</button><button class="mini del" onclick="deleteItem('${r.id}')">حذف</button></div></div>`).join('')}
+function resetForm() {editing=null;$('reminderForm').reset();$('formTitle').textContent='＋ ساخت یادآوری جدید';$('saveBtn').textContent='ذخیره یادآوری';$('cancelBtn').style.display='none'}
+$('reminderForm').addEventListener('submit',e=>{e.preventDefault();try{let when=fromJalali();if(new Date(when).getTime()<=Date.now())throw Error('زمان یادآوری باید در آینده باشد');let item={id:editing||String(Date.now()),title:$('title').value.trim(),details:$('details').value.trim(),when,repeat:$('repeat').value,sound:$('sound').value,active:true,fired:false};if(editing){let i=reminders.findIndex(x=>x.id===editing);if(i>-1)reminders[i]=item;toast('یادآوری ویرایش شد')}else{reminders.push(item);toast('یادآوری ذخیره شد')}persist();render();resetForm()}catch(err){toast(err.message||'اطلاعات واردشده معتبر نیست')}});
+$('cancelBtn').onclick=resetForm;
+window.editItem=id=>{let r=reminders.find(x=>x.id===id);if(!r)return;editing=id;$('title').value=r.title;$('details').value=r.details||'';setJalaliFields(r.when);$('repeat').value=r.repeat;$('sound').value=r.sound||'bell';$('formTitle').textContent='ویرایش یادآوری';$('saveBtn').textContent='ثبت تغییرات';$('cancelBtn').style.display='inline-block';scrollTo({top:0,behavior:'smooth'})};
+window.deleteItem=id=>{if(confirm('این یادآوری حذف شود؟')){reminders=reminders.filter(x=>x.id!==id);persist();render();toast('حذف شد')}};
+window.toggleItem=id=>{let r=reminders.find(x=>x.id===id);if(r){r.active=!r.active;persist();render();toast(r.active?'فعال شد':'غیرفعال شد')}};
+let audioCtx;
+function playSound(type){if(type==='silent')return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();let patterns={bell:[660,880,660],double:[740,740,988],urgent:[880,1046,880,1046,1174],soft:[523,659,784]},arr=patterns[type]||patterns.bell;arr.forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+i*.27;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.24)})}catch(e){toast('پخش صدا در این مرورگر ممکن نیست')}}
+$('testSound').onclick=()=>playSound($('sound').value);
+function fire(r){playSound(r.sound||'bell');let body=r.details||'زمان انجام این کار رسیده است.';if('Notification'in window&&Notification.permission==='granted'){if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.ready.then(reg=>reg.showNotification(r.title,{body,icon:'icon.svg',tag:r.id,requireInteraction:true}));else new Notification(r.title,{body})}else{alert('یادآوری: '+r.title+'\\n'+body)}
+if(r.repeat==='daily'||r.repeat==='weekly'){let d=new Date(r.when);d.setDate(d.getDate()+(r.repeat==='daily'?1:7));r.when=localInputDate(d);r.fired=false}else{r.active=false;r.fired=true}persist();render()}
+function tick(){let d=new Date();$('clock').textContent=d.toLocaleTimeString('fa-IR');let [y,m,day]=g2j(d.getFullYear(),d.getMonth()+1,d.getDate());$('today').textContent=`${fa(day)} ${months[m-1]} ${fa(y)}`;reminders.forEach(r=>{let el=document.getElementById('cd-'+r.id);if(el&&r.active)el.textContent=remaining(r.when);if(r.active&&!r.fired&&new Date(r.when).getTime()<=Date.now())fire(r)})}
+function applyTheme(){let dark=localStorage.getItem('reminderTheme')==='dark';document.documentElement.classList.toggle('dark',dark);$('themeBtn').textContent=dark?'☀ تم روشن':'☾ تم تاریک'}
+$('themeBtn').onclick=()=>{localStorage.setItem('reminderTheme',document.documentElement.classList.contains('dark')?'light':'dark');applyTheme()};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){toast('اعلان در این مرورگر پشتیبانی نمی‌شود');return}let p=await Notification.requestPermission();toast(p==='granted'?'اعلان‌ها فعال شدند':'اجازه اعلان داده نشد')};
+$('testNotify').onclick=async()=>{if(!('Notification'in window)){toast('اعلان پشتیبانی نمی‌شود');return}if(Notification.permission!=='granted'){toast('ابتدا اعلان را فعال کن');return}let reg=await navigator.serviceWorker?.ready;if(reg)reg.showNotification('اعلان آزمایشی',{body:'اعلان‌های یادآور من فعال هستند',icon:'icon.svg'});else new Notification('اعلان آزمایشی',{body:'اعلان‌ها فعال هستند'})};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+applyTheme();tick();setInterval(tick,1000);render();
+</script>
+</body></html>
